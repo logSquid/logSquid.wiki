@@ -1,0 +1,48 @@
+= Configuração =
+Arquivo de configuração logsquid_server.conf (/usr/local/etc/logSquid/logsquid_server.conf):
+
+{|
+|ServerPort ||Define a porta em que o servidor deverá escutar || Default: 8213 ||-
+|ListenAgents ||Define quais agentes poderão se conectar ao servidor. Indique os IP's dos agentes separados por espaço ||Ex.: "192.168.0.10 192.168.1.10 10.0.0.10" ||Default: "" Escutar qualquer agente. ||-
+|Username ||Define o usuário para executar o processo do servidor, não pode ser definido root como usuário ||Default: logsquid ||-
+|ServerDB ||Endereço do servidor de banco de dados MySQL ||- Ex.: 127.0.0.1 
+Não utilize “localhost” para endereço do banco de dados, porque o servidor envia um pacote via UDP para a porta do MySQL e obtém o endereço de IP do servidor como resposta. Se utilizar localhost, será retornado 0.0.0.0. Essa resposta do MySQL é necessário para indicar o endereço de IP do servidor no Dashboard da interface gráfica||-
+|ServerPortDB || Porta de comunicação do banco de dados MySQL || Default MySQL: 3306 ||-
+|UsernameDB || Usuário do banco de dados MySQL ||-
+|PasswordDB || Senha do usuário do danco de dados MySQL ||-
+|NameDB || Nome do banco de dados do logSquid || Default: logSquid ||-
+|PathLog || Diretório de logs do logSquid || Default: "" para /var/logs/logSquid/ ||-
+|TypeLog || Tipo de log do Squid que será enviado pelo(s) agente(s) para serem gravados no banco de dados || * Default: squid * Opções: squid ou logSquid || Para saber a diferença dos log's do Squid para o logSquid consulte Tipos de Logs. Se utilizar um dos padrões de log's, será necessário que todos os proxy's estejam com o mesmo tipo||-
+|}
+
+= Configuração do banco de dados =
+logsquid_config
+
+Para definir as configurações necessárias do banco de dados para o logSquid é necessário utilizar o logsquid_config, que é distribuído no pacote do logSquid servidor.
+
+Binário: /usr/local/bin/logsquid_config
+```bash
+$ logsquid_config [PARAMETERS] [OPTIONS]
+```
+
+{|
+| --create-database || Criar banco de dados com o nome desejado (default: logSquid) || Ex.: <code Bash>$ logsquid_config --create-database logSquid</code> ||-
+| --drop-database || Remover banco de dados (default: logSquid) || Ex.: <code Bash>$ logsquid_config --drop-database logSquid</code> ||-
+| --create-table || Criar as tabelas para o logSquid |
+* all : Criar todas as tabelas
+* agents : Criar tabela para o registro dos agentes 
+* logSquid : Criar tabela para os logs do Squid que serão enviados pelos agentes 
+* servers : Criar tabela para autenticação dos servidores logSquid 
+* users : Criar tabela para autenticação dos usuários do frontend || Ex.:
+$ logsquid_config --create-table all || 
+Todas as tabelas estão no diretório ‘/usr/share/logSquid/config/database’ caso precise editar alguma opção||-
+| --drop-table || Remover uma tabela ou todas || Ex.: <code Bash>$ logsquid_config --drop-table all</code>||-
+| --create-user || Criar usuários para o frontend e conexão com o banco de dados MySQL |
+* database : Criar usuário para o login do servidor no banco de dados MySQL com privilégios para SELECT, INSERT, DELETE, UPDATE - Definido no parametro UsernameDB* 
+* frontend : Criar usuário para a autenticação do frontend || Ex.: <code Bash>$ logsquid_config --create-user frontend</code>||-
+| --drop-user || Remover usuário do frontend ou conexão com o banco de dados MySQL (Tipos de usuários definidos no parametro –create-user) || Ex.: <code>$ logsquid_config --drop-user frontend</code>||-
+| --reset-password || Resetar a senha dos usuários (Tipos de usuários definidos no parametro –create-user) ||
+Ex.: <code>$ logsquid_config --reset-password frontend</code>||-
+|}
+
+''*Para criar o usuário no banco de dados pelo logsquid_config - -create-user database você precisa primeiramente inserir os dados de autenticação de um usuário com privilégios (Ex.: root) no arquivo de configuração do logSquid (/usr/local/ect/logSquid/logsquid_server.conf). Após criar o usuário desejado troque a informação de autenticação.''
