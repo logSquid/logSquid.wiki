@@ -1,5 +1,5 @@
 * [Novidades](https://github.com/logSquid/beta/wiki)
-* [Servidor](https://github.com/logSquid/beta/Servidor)
+* [Servidor](https://github.com/logSquid/beta/wiki/Servidor)
  * Introdução
  * Como obter
  * Requisitos e dependências
@@ -8,6 +8,6 @@
  * Configuração
  * Serviço / Daemon
  * Debug / Logs
-* [Agente](https://github.com/logSquid/beta/Servidor)
-* [Servidor](https://github.com/logSquid/beta/Servidor)
+* [Agente](https://github.com/logSquid/beta/wiki/Servidor)
+* [Servidor](https://github.com/logSquid/beta/wiki/Servidor)
 * [Servidor](https://github.com/logSquid/beta/wiki/Interface-gr%C3%A1fica)
