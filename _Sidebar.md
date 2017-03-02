@@ -1,0 +1,1 @@
+[Novidades](https://github.com/logSquid/beta/wiki)
