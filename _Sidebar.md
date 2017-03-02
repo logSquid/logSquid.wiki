@@ -9,5 +9,4 @@
  * Serviço / Daemon
  * Debug / Logs
 * [Agente](https://github.com/logSquid/beta/wiki/Servidor)
-* [Servidor](https://github.com/logSquid/beta/wiki/Servidor)
-* [Servidor](https://github.com/logSquid/beta/wiki/Interface-gr%C3%A1fica)
+* [Interface Gráfica](https://github.com/logSquid/beta/wiki/Interface-gr%C3%A1fica)
