@@ -1,0 +1,91 @@
+= Serviço / Daemon =
+O servidor logSquid possui serviços tanto para o daemon Init Systemd ou SysVinit / Upstart.
+
+Na instalação do pacote a partir do repositório, é selecionado automaticamente o método mais adequado. 
+Na instalação do pacote a partir do código fonte, é necessário indicar o serviço para o respectivo Daemon Init.
+
+No diretório /usr/share/logSquid/server/ se encontra todos os serviços disponíveis por distribuições.
+
+Distribuições:
+{|
+|debian || Distribuições baseadas no Debian ||-
+|rdht || Distribuições baseadas no RedHat ||-
+|freebsd || Distribuições baseadas no FreeBSD ||-
+|systemd || Para qualquer distribuição que utilize o Systemd como daemon init ||-
+|}
+
+=== Systemd ===
+Copiar arquivo:
+```bash
+# cp /usr/share/logSquid/server/systemd/logsquid_server.service /lib/systemd/system/logsquid_server.service
+```
+
+Habilitar:
+```bash
+# systemctl enable logsquid_server.service
+```
+
+Desabilitar:
+```bash
+# systemctl disable logsquid_server.service
+```
+
+Iniciar:
+```bash
+# systemctl start logsquid_server.service
+```
+
+Parar:
+```bash
+# systemctl stop logsquid_server.service
+```
+
+Reiniciar:
+```bash
+# systemctl restart logsquid_server.service
+```
+
+=== SysVinit / Upstart ===
+Copiar arquivo:
+```bash
+# cp /usr/share/logSquid/server/[distribuição]/logsquid_server /etc/init.d/logsquid_server
+```
+
+Habilitar:
+
+Linux:
+```bash
+# update-rc.d logsquid_server defaults
+```
+
+FreeBSD:
+```bash
+# sysrc logsquid_server_enable=YES
+```
+
+Desabilitar: 
+
+Linux:
+```bash
+# update-rc.d -f logsquid_server remove
+```
+
+FreeBSD:
+```bash
+# sysrc logsquid_server_enable=NO
+```
+
+Iniciar:
+```bash
+# service logsquid_server start
+```
+
+Parar:
+```bash
+# service logsquid_server stop
+```
+
+Reiniciar:
+```bash
+# service logsquid_server restart
+```
