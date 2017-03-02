@@ -1,8 +1,8 @@
 * [Novidades](https://github.com/logSquid/beta/wiki)
 * [Servidor](https://github.com/logSquid/beta/wiki/Servidor)
  * [Introdução](https://github.com/logSquid/beta/wiki/Servidor---Introdução)
- * Como obter
- * Requisitos e dependências
+ * [Como obter](https://github.com/logSquid/beta/wiki/Como-obter)
+ * [Requisitos e dependências](https://github.com/logSquid/beta/wiki/Requisitos-e-dependências)
  * Instalação a partir do repositório
  * Instalação a partir do código fonte
  * Configuração
