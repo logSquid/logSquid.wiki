@@ -6,7 +6,7 @@
  * [Instalação a partir do repositório](https://github.com/logSquid/beta/wiki/Instalação-a-partir-do-repositório)
  * [Instalação a partir do código fonte](https://github.com/logSquid/beta/wiki/Instalação-a-partir-do-código-fonte)
  * [Configuração](https://github.com/logSquid/beta/wiki/Configuração)
- * Serviço / Daemon
+ * [Serviço / Daemon](https://github.com/logSquid/beta/wiki/Serviço---Daemon)
  * Debug / Logs
 * [Agente](https://github.com/logSquid/beta/wiki/Servidor)
 * [Interface Gráfica](https://github.com/logSquid/beta/wiki/Interface-gr%C3%A1fica)
