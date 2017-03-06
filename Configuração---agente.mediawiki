@@ -1,0 +1,23 @@
+= Configuração =
+Arquivo de configuração logsquid_agent.conf (/usr/local/etc/logSquid/logsquid_agent.conf):
+
+{|
+|Server ||Endereço IP do servidor logSquid||-
+|ServerPort ||Porta do servidor logSquid||-
+|PathLog ||Diretório de log's do logSquid 
+||Default: /var/logs/logSquid/||-
+|LogFileSquid ||Arquivo de log do Squid que será enviado para o servidor ||-
+|MaxMemoryRead || Máximo de memória RAM que será usada na leitura dos log's do Squid 
+|| Default: 104857600 (100 MB) ||Indique o tamanho em bytes ||-
+|SleepInterval || Intervalo de leitura dos log's do Squid que serão enviados para o servidor 
+Default: 1  ||Tempo em segundos ||-
+|Username || Usuário do Squid || O agente do logSquid depende do usuário do Squid (Consulte abaixo o usuário correspondente à sua distribuição) para fazer a leitura dos log's e enviar para o servidor ||-
+|}
+
+Usuário do Squid por tipo de distribuição:
+{|
+|====Distribuição==== || ====Usuário==== ||-
+|Debian-like || proxy ||-
+|RedHat-like || squid ||-					
+|BSD-like || squid ||-
+|}
